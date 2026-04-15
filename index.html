@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title> Signs & Wonders </title>
+  
+  <!--Fonts-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!--Styles-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--Intro-->
+<div id="intro-overlay">
+<div class="intro-panel">
+<h1 class="intro-title">Signs &amp; Wonders</h1>
+<p class="intro-sub">Step inside and explore the signs and wonders</p>
+<button id="intro-button">Begin Exhibit</button>
+</div>
+</div>
+
+<!--p5-->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+
+<!--MediaPipes-->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+<!--JS Sketch-->
+<script src="sketch.js"></script>
+
+<!--Hook-->
+<script>
+document.getElementById('intro-button').addEventListener('click', () => {
+  if (typeof startCameraAndHideIntro === 'function') {
+  startCameraAndHideIntro();
+  } else {
+    console.error('startCameraAndHideIntro is not defined');
+  }
+});
+</script>
+</body>
+</html>
